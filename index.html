@@ -922,6 +922,20 @@ try {
           <a href="/faq-ai-trasformazione-digitale/">FAQ Digitale e AI</a>
         </div>
       </li>
+      <li class="nav-item">
+        <a href="/italia-polonia/" aria-expanded="false" aria-haspopup="true">Italia–Polonia <span class="chev">▾</span></a>
+        <div class="dropdown" role="menu">
+          <a href="/italia-polonia/">Hub consulenza Italia–Polonia</a>
+          <a href="/aprire-attivita-polonia/">Aprire attività in Polonia</a>
+          <a href="/internazionalizzazione-polonia/">Internazionalizzazione</a>
+          <a href="/temporary-manager-polonia/">Temporary manager</a>
+          <a href="/ricerca-mercato-polonia/">Ricerca di mercato</a>
+          <a href="/sviluppo-commerciale-polonia/">Sviluppo commerciale</a>
+          <a href="/espansione-italia/">Entrare nel mercato italiano</a>
+          <a href="/digital-transformation/">Digital transformation</a>
+          <a href="/intelligenza-artificiale-aziende/">AI per aziende</a>
+        </div>
+      </li>
       <li><a id="nav-solutions" href="#soluzioni">Soluzioni</a></li>
       <li><a id="nav-how" href="#come-funziona">Come funziona</a></li>
       <li><a id="nav-faq" href="/#faq">FAQ</a></li>
@@ -930,6 +944,20 @@ try {
     <button class="ham" onclick="document.getElementById('mm').classList.toggle('open')">☰</button>
   </div>
   <div class="mobile-menu" id="mm">
+    <div class="mm-acc">
+      <button type="button" onclick="this.parentElement.classList.toggle('open')">Italia–Polonia</button>
+      <div class="mm-panel">
+        <a href="/italia-polonia/" onclick="closeMM()">Hub consulenza Italia–Polonia</a>
+        <a href="/aprire-attivita-polonia/" onclick="closeMM()">Aprire attività in Polonia</a>
+        <a href="/internazionalizzazione-polonia/" onclick="closeMM()">Internazionalizzazione</a>
+        <a href="/temporary-manager-polonia/" onclick="closeMM()">Temporary manager</a>
+        <a href="/ricerca-mercato-polonia/" onclick="closeMM()">Ricerca di mercato</a>
+        <a href="/sviluppo-commerciale-polonia/" onclick="closeMM()">Sviluppo commerciale</a>
+        <a href="/espansione-italia/" onclick="closeMM()">Entrare nel mercato italiano</a>
+        <a href="/digital-transformation/" onclick="closeMM()">Digital transformation</a>
+        <a href="/intelligenza-artificiale-aziende/" onclick="closeMM()">AI per aziende</a>
+      </div>
+    </div>
     <div class="mm-acc">
       <button type="button" onclick="this.parentElement.classList.toggle('open')">Servizi</button>
       <div class="mm-panel">
@@ -981,18 +1009,23 @@ try {
         <a class="btn btn-primary" id="hero-cta1" href="/contatti/">Richiedi un preventivo</a>
         <a class="btn btn-ghost" id="hero-cta2" href="tel:+48788403091">Chiama ora</a>
       </div>
+      <p class="hero-paths" style="margin-top:14px;display:flex;flex-wrap:wrap;gap:8px 14px;font-size:.85rem">
+        <a href="/italia-polonia/">Italia–Polonia</a>
+        <a href="/aprire-attivita-polonia/">Aprire attività</a>
+        <a href="/internazionalizzazione-polonia/">Internazionalizzazione</a>
+        <a href="/sviluppo-commerciale-polonia/">Sviluppo commerciale</a>
+        <a href="/intelligenza-artificiale-aziende/">AI per aziende</a>
+      </p>
       <a class="faq-link-hero" id="hero-faq-link" href="#faq">Le domande che si fanno gli imprenditori →</a>
     </div>
     <div class="card reveal">
       <h2 id="hero-card-title">Quattro leve. Un solo obiettivo: la crescita</h2>
       <p id="hero-card-sub" style="color:var(--muted);font-size:.9rem;margin-top:4px">Italy ↔ Poland | Strategy | Management | Digital & AI</p>
       <div class="stats">
-        <a class="stat stat-link" href="#servizio-startup-polonia" style="text-decoration:none;color:inherit;display:block"><div class="icon" aria-hidden="true">🇵🇱</div><span id="stat1">Supporto startup in Polonia</span></a>
-        <div class="stat"><div class="icon" aria-hidden="true">🇮🇹</div><span id="stat2">Espansione in Italia</span></div>
-        <a class="stat stat-link stat-link-ai" href="#impatto-ai" style="text-decoration:none;color:inherit;display:block"><div class="icon" aria-hidden="true">💻</div><span id="stat3">Digitale e AI</span></a>
-        <!-- Nascosto per ora — riattivare quando serve
-        <div class="stat"><div class="icon" aria-hidden="true">📊</div><span id="stat4">Risultati misurabili</span></div>
-        -->
+        <a class="stat stat-link" href="/italia-polonia/" style="text-decoration:none;color:inherit;display:block"><div class="icon" aria-hidden="true">🇵🇱</div><span id="stat1">Supporto startup in Polonia</span></a>
+        <a class="stat stat-link" href="/espansione-italia/" style="text-decoration:none;color:inherit;display:block"><div class="icon" aria-hidden="true">🇮🇹</div><span id="stat2">Espansione in Italia</span></a>
+        <a class="stat stat-link stat-link-ai" href="/digital-transformation/" style="text-decoration:none;color:inherit;display:block"><div class="icon" aria-hidden="true">💻</div><span id="stat3">Digitale e AI</span></a>
+        <a class="stat stat-link" href="/temporary-manager-polonia/" style="text-decoration:none;color:inherit;display:block"><div class="icon" aria-hidden="true">🤝</div><span id="stat4">Temporary management</span></a>
       </div>
     </div>
   </div>
@@ -1466,7 +1499,7 @@ var LANG = {
     "faq-approfondisci-lead": "Vuoi andare più a fondo su AI, automazione, costi e ROI? Abbiamo una FAQ dedicata.",
 
     "hero-card-title": "Quattro leve. Un solo obiettivo: la crescita", "hero-card-sub": "Italy ↔ Poland | Strategy | Management | Digital & AI",
-    "stat1": "Espansione internazionale Italia–Polonia", "stat2": "Temporary management & business development", "stat3": "Digital transformation & AI", "stat4": "Risultati misurabili",
+    "stat1": "Espansione internazionale", "stat2": "Mercato italiano", "stat3": "Digital & AI", "stat4": "Temporary management",
     "services-kicker": "Servizi", "services-h2": "Come accompagniamo la crescita dell'impresa",
     "services-lead": "Non offriamo solo servizi isolati: combiniamo espansione internazionale, management operativo e trasformazione digitale per far avanzare l'azienda con chiarezza.",
     "srv1-title": "Supporto startup in Polonia",
