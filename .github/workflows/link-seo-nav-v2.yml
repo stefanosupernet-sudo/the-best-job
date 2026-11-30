@@ -1,0 +1,24 @@
+name: Link SEO nav v2
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - scripts/patch_nav.py
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/patch_nav.py
+      - run: |
+          git config user.name stefano-thebestjob
+          git config user.email stefano@thebestjob.org
+          git add index.html
+          git diff --stat
+          git commit -m "Home: collega le landing SEO da menu e hero" || echo no changes
+          git push
+          git rm -f scripts/patch_nav.py .github/workflows/link-seo-nav.yml .github/workflows/link-seo-nav-v2.yml
+          git commit -m "Remove nav patch tooling" || true
+          git push || true
