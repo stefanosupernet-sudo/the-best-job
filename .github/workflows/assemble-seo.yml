@@ -1,0 +1,37 @@
+name: Assemble SEO script and run
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '_chunks/seo_b64_5.txt'
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble and run
+        run: |
+          python3 -c "
+          import base64, pathlib
+          b=''.join(pathlib.Path(f'_chunks/seo_b64_{i}.txt').read_text() for i in range(6))
+          pathlib.Path('scripts').mkdir(exist_ok=True)
+          pathlib.Path('scripts/seo_recalibrate_it.py').write_bytes(base64.b64decode(b))
+          print('script', pathlib.Path('scripts/seo_recalibrate_it.py').stat().st_size)
+          "
+          python3 scripts/seo_recalibrate_it.py
+          grep -o '<title id="pg-title">[^<]*' index.html | head -1
+          ls -d italia-polonia aprire-attivita-polonia temporary-manager-polonia digital-transformation intelligenza-artificiale-aziende
+      - name: Commit results
+        run: |
+          git config user.name stefano-thebestjob
+          git config user.email stefano@thebestjob.org
+          git add -A
+          git status --short | head -50
+          git commit -m "SEO: ricalibro homepage IT + landing business development Italia-Polonia" || echo no changes
+          git push
+          git rm -rf _chunks/seo_b64_*.txt scripts/seo_recalibrate_it.py .github/workflows/assemble-seo.yml .github/workflows/seo-recalibrate-it.yml 2>/dev/null || true
+          git add -A
+          git commit -m "Cleanup temporary SEO recalibrate tooling" || true
+          git push || true
