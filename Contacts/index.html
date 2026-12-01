@@ -233,5 +233,53 @@ function tbjCloseMM(){var m=document.getElementById("tbj-mm");var h=document.get
 })();
 </script>
 
+
+<!-- TBJ Chatbot -->
+<div id="tbj-chat" style="display:none;position:fixed;bottom:80px;right:20px;z-index:1000;width:340px;max-width:92vw;background:#fff;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.18);border:1px solid #dce3f0;font-family:system-ui,sans-serif;flex-direction:column;max-height:480px">
+  <div style="background:#312e81;color:#fff;padding:12px 16px;border-radius:16px 16px 0 0;display:flex;justify-content:space-between;align-items:center">
+    <strong>The Best Job AI</strong>
+    <button type="button" onclick="document.getElementById('tbj-chat').style.display='none'" style="background:none;border:0;color:#fff;font-size:1.3rem;cursor:pointer;line-height:1">×</button>
+  </div>
+  <div id="tbj-msgs" style="flex:1;overflow-y:auto;padding:12px;font-size:.9rem;max-height:300px;background:#fafbff"></div>
+  <div style="padding:8px;border-top:1px solid #eee;display:flex;gap:6px;background:#fff;border-radius:0 0 16px 16px">
+    <input id="tbj-input" placeholder="Chiedi sulle FAQ..." style="flex:1;padding:8px 10px;border:1px solid #dce3f0;border-radius:8px;font-size:.9rem">
+    <button type="button" onclick="tbjAsk()" style="background:#0e9bb8;color:#fff;border:0;border-radius:8px;padding:8px 12px;font-weight:600;cursor:pointer">Invia</button>
+  </div>
+</div>
+<button id="tbj-chat-btn" type="button" onclick="document.getElementById('tbj-chat').style.display='flex'" style="position:fixed;bottom:20px;right:20px;z-index:999;background:#312e81;color:#fff;border:0;border-radius:50%;width:56px;height:56px;font-size:1.5rem;cursor:pointer;box-shadow:0 4px 16px rgba(49,46,129,.35)">💬</button>
+<script>
+(function(){
+  const defaultFaqs = [
+    {q:"come apro un'azienda in polonia", a:"Per aprire un'attività in Polonia si parte da forma giuridica (spesso sp. z o.o.), NIP, KRS, sede legale e rappresentante. The Best Job coordina il percorso chiavi in mano da Varsavia."},
+    {q:"temporary manager", a:"Un temporary manager in Polonia è un professionista che affianca l'azienda italiana per un periodo definito, con obiettivi chiari, senza assumere subito un dirigente fisso. Dettagli su /servizi/temporary-manager-espansione-polonia/."},
+    {q:"internazionalizzazione", a:"L'internazionalizzazione in Polonia parte da analisi di mercato, strategia di ingresso e, se serve, presenza operativa. Non serve avere già la società costituita."},
+    {q:"digital transformation ai", a:"La trasformazione digitale e l'AI per PMI partono da processi reali: CRM, automazione, QR intelligenti, assistenti. Si misura il risultato, non si fa hype."},
+    {q:"contatti", a:"Scrivete a info@thebestjob.org o chiamate +48 788 403 091. Siamo a Varsavia e parliamo italiano, polacco e inglese."}
+  ];
+  const faqs = (window.tbjPageFaqs && window.tbjPageFaqs.length) ? window.tbjPageFaqs : defaultFaqs;
+  function tbjAsk(){
+    const inp = document.getElementById('tbj-input');
+    const q = (inp.value || '').trim().toLowerCase();
+    if(!q) return;
+    const msgs = document.getElementById('tbj-msgs');
+    msgs.innerHTML += '<div style="margin:6px 0;text-align:right"><span style="background:#eef2ff;padding:6px 10px;border-radius:12px;display:inline-block">'+inp.value.replace(/</g,'<')+'</span></div>';
+    let ans = "Per una risposta precisa contattaci: info@thebestjob.org o +48 788 403 091. Siamo a Varsavia.";
+    for(const f of faqs){
+      if(q.split(/\s+/).some(w => w.length>2 && (f.q.includes(w) || f.a.toLowerCase().includes(w)))){
+        ans = f.a;
+        break;
+      }
+    }
+    msgs.innerHTML += '<div style="margin:6px 0"><span style="background:#f3f5fb;padding:6px 10px;border-radius:12px;display:inline-block">'+ans+'</span></div>';
+    msgs.scrollTop = msgs.scrollHeight;
+    inp.value = '';
+  }
+  window.tbjAsk = tbjAsk;
+  document.addEventListener('keypress', function(e){
+    if(e.target && e.target.id==='tbj-input' && e.key==='Enter') tbjAsk();
+  });
+})();
+</script>
+
 </body>
 </html>
